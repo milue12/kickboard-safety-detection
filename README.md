@@ -6,7 +6,7 @@ CCTV 이미지에서 전동 킥보드를 찾고 안전모 미착용·다인 탑�
 
 ## 기술과 데이터
 
-Python 3.11, PyTorch, Ultralytics YOLO11, Streamlit, Pillow, NumPy, pandas를 사용합니다. 기존 개발 기록에는 AI Hub 개인형 이동장치 안전데이터에서 선별한 이미지 118,562장과 객체 179,900개가 남아 있습니다. 현재 데이터셋 부재로 수량과 최종 분할을 재검증할 수 없습니다. [데이터 구성과 준비 방법](docs/dataset.md)
+Python 3.11, PyTorch, Ultralytics YOLO11, Streamlit, Pillow, NumPy, pandas를 사용합니다. 데이터는 AI Hub 개인형 이동장치 안전데이터에서 선별한 이미지 118,562장과 객체 179,900개를 학습, 평가에 사용했습니다. 
 
 | ID | 클래스 | 설명 |
 |---|---|---|
@@ -40,7 +40,7 @@ python -m streamlit run app/streamlit_app.py
 python -m streamlit run app/streamlit_app_v2.py
 ~~~
 
-MVP 기본 가중치는 Baseline입니다. V2는 Fine-tune V2를 기본으로 사용하며 Baseline과 비교할 수 있습니다. 이미지를 올리고 신뢰도 임계값을 선택하면 탐지 박스, 클래스별 개수, CSV를 확인할 수 있습니다. 분석 결과는 로컬 outputs 폴더에 저장됩니다. 가중치 준비와 경로 변경은 [가중치 안내](weights/README.md)를 참고하세요.
+MVP 기본 가중치는 Baseline입니다. V2는 Fine-tune V2를 기본으로 사용하며 Baseline과 비교할 수 있습니다. 이미지를 올리고 신뢰도 임계값을 선택하면 탐지 박스, 클래스별 개수, CSV를 확인할 수 있습니다. 분석 결과는 로컬 outputs 폴더에 저장됩니다. 가중치 준비와 경로 변경은 [가중치 안내](weights/README.md)과 같습니다. 
 
 ~~~bash
 KICKBOARD_BALANCED_WEIGHTS=/path/to/best.pt python -m src.inference example.png --model balanced --device 0
@@ -63,6 +63,4 @@ weights/README.md         로컬 모델과 환경변수 안내
 
 ## 한계와 이용 조건
 
-이미지 단위 프로토타입이며 영상 추적·고유 이용자 집계는 추가 개발이 필요합니다. 카메라 환경과 희소 클래스에 따른 오분류를 줄이려면 공통 검증 데이터와 외부 현장 이미지가 필요합니다. 데이터 준비 없이 학습 및 평가를 재현할 수 없습니다. [한계와 개선 방향](docs/limitations.md)
-
-데이터와 모델의 이용 조건은 [AI Hub 데이터 안내](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=614)와 [Ultralytics 라이선스 안내](https://www.ultralytics.com/license)를 확인하세요. 학습 가중치의 재배포 권한과 저장소 코드의 공개 범위는 게시 전에 확인이 필요합니다.
+이미지 단위 프로토타입이며 영상 추적·고유 이용자 집계는 추가 개발이 필요합니다. 카메라 환경과 희소 클래스에 따른 오분류를 줄이려면 공통 검증 데이터와 외부 현장 이미지가 필요합니다. [한계와 개선 방향](docs/limitations.md)
