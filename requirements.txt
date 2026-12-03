@@ -1,0 +1,8 @@
+torch==2.13.0
+torchvision==0.28.0
+ultralytics==8.4.104
+streamlit==1.61.1
+numpy==2.3.5
+pandas==3.0.5
+Pillow==12.3.0
+opencv-python==4.10.0.84

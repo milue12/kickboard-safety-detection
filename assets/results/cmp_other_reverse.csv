@@ -1,0 +1,4 @@
+﻿domain,n,baseline_correct%,baseline_→no_helmet%,finetuned_correct%,finetuned_→no_helmet%
+전체 other,15486,71.77,0.91,72.21,3.6
+  연출,14771,71.07,0.93,71.9,3.19
+  비연출,715,86.15,0.56,78.46,12.03
